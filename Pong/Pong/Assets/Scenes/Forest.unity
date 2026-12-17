@@ -1539,6 +1539,7 @@ GameObject:
   m_Component:
   - component: {fileID: 417150623}
   - component: {fileID: 417150622}
+  - component: {fileID: 417150624}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -3706,8 +3707,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 505c815ddd5adf443b94515bf71ee8d7, type: 2}
   - {fileID: 11400000, guid: edaba6b52527f5441a14a98510d82f18, type: 2}
   - {fileID: 11400000, guid: 0e1bdad8ed303524f9504f2b6d903dca, type: 2}
-  - {fileID: 11400000, guid: b9d8378615c19804c936606ea91d4509, type: 2}
   - {fileID: 11400000, guid: c06918beaaca11d4998a6ec07b1deced, type: 2}
+  - {fileID: 11400000, guid: b9d8378615c19804c936606ea91d4509, type: 2}
 --- !u!1 &991212063
 GameObject:
   m_ObjectHideFlags: 0
@@ -5332,6 +5333,7 @@ MonoBehaviour:
   playerNumber: 2
   itemDatabase: {fileID: 988009791}
   cooldownUI: {fileID: 0}
+  healthTarget: {fileID: 954571800}
 --- !u!114 &1362602741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10874,7 +10876,6 @@ GameObject:
   - component: {fileID: 1535292071}
   - component: {fileID: 1535292074}
   - component: {fileID: 1535292076}
-  - component: {fileID: 1535292075}
   - component: {fileID: 1535292077}
   - component: {fileID: 1535292078}
   m_Layer: 0
@@ -11144,6 +11145,7 @@ MonoBehaviour:
   playerNumber: 1
   itemDatabase: {fileID: 988009791}
   cooldownUI: {fileID: 0}
+  healthTarget: {fileID: 89005880}
 --- !u!114 &1535292077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17713,6 +17715,43 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 894032972}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &417150624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417150621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 465ed8368c234568ac3294f797dc6763, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  boss: {fileID: 1690459851}
+  player1Health: {fileID: 89005880}
+  opponentHealth: {fileID: 954571800}
+  gameplayToStop:
+  - {fileID: 1690459850}
+  - {fileID: 247713277}
+  - {fileID: 247713278}
+  - {fileID: 346618445}
+  - {fileID: 346618446}
+  - {fileID: 625308931}
+  - {fileID: 1013507698}
+  - {fileID: 1013507699}
+  - {fileID: 683717995}
+  - {fileID: 763774857}
+  - {fileID: 1752533057}
+  - {fileID: 1362602739}
+  - {fileID: 1535292076}
+  - {fileID: 1535292066}
+  - {fileID: 1362602729}
+  - {fileID: 1362602735}
+  - {fileID: 1773124219}
+  - {fileID: 1535292078}
+  - {fileID: 1362602743}
+  clearDisplaySeconds: 1
+  gameOverDisplaySeconds: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

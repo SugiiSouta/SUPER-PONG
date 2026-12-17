@@ -58,6 +58,7 @@ public class BossController : MonoBehaviour
     private bool battleStarted;
     private bool isDead;
     private bool phaseChanging;
+    private MatchEndController matchEndController;
 
     // 現在の形態
     private int currentPhase = 1;
@@ -470,6 +471,11 @@ public class BossController : MonoBehaviour
     // 撃破処理
     // ========================================
 
+    internal void SetMatchEndController(MatchEndController controller)
+    {
+        matchEndController = controller;
+    }
+
     protected virtual void Die()
     {
         if (isDead)
@@ -481,6 +487,12 @@ public class BossController : MonoBehaviour
         battleStarted = false;
         phaseChanging = false;
 
+        if (matchEndController != null)
+        {
+            matchEndController.ReportBossVictory(deadWaitTime);
+            return;
+        }
+
         StartCoroutine(DieCoroutine());
     }
 
@@ -490,6 +502,11 @@ public class BossController : MonoBehaviour
             deadWaitTime
         );
 
+        ShowDefeatPresentation();
+    }
+
+    internal void ShowDefeatPresentation()
+    {
         if (clearText != null)
         {
             clearText.SetActive(true);
